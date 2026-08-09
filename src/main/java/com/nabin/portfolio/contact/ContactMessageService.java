@@ -3,6 +3,8 @@ package com.nabin.portfolio.contact;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * Service layer encapsulating business logic for contact messages.
  *
@@ -20,6 +22,16 @@ public class ContactMessageService {
     private final ContactMessageRepository contactMessageRepository;
 
     /**
+     * Retrieves all contact messages from the database.
+     * Used by the admin endpoint to view submissions.
+     *
+     * @return a list of all {@link ContactMessage} entities
+     */
+    public List<ContactMessage> getAllMessages() {
+        return contactMessageRepository.findAll();
+    }
+
+    /**
      * Persists a new contact message.
      * The {@link ContactMessage#onCreate()} @PrePersist callback automatically
      * sets the createdAt timestamp.
@@ -29,5 +41,18 @@ public class ContactMessageService {
      */
     public ContactMessage saveMessage(ContactMessage contactMessage) {
         return contactMessageRepository.save(contactMessage);
+    }
+
+    /**
+     * Deletes a contact message by ID.
+     * Used by the admin dashboard to clean up the inbox.
+     *
+     * @param id the ID of the message to delete
+     */
+    public void deleteMessage(Long id) {
+        if (!contactMessageRepository.existsById(id)) {
+            throw new RuntimeException("Message not found with id: " + id);
+        }
+        contactMessageRepository.deleteById(id);
     }
 }
