@@ -31,7 +31,7 @@ public class EmailService {
     @Value("${app.admin.email}")
     private String adminEmail;
 
-    @Value("${spring.mail.username}")
+    @Value("${app.mail.from}")
     private String fromEmail;
 
     /**
