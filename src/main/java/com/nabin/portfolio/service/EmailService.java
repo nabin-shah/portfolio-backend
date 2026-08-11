@@ -46,6 +46,7 @@ public class EmailService {
             SimpleMailMessage mail = new SimpleMailMessage();
             mail.setFrom(fromEmail);
             mail.setTo(adminEmail);
+            mail.setReplyTo(message.getSenderEmail());
             mail.setSubject("Portfolio Contact Alert — New message from " + message.getSenderName());
             mail.setText(String.format(
                     """
