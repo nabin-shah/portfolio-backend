@@ -90,7 +90,28 @@ cp .env.example .env
 | `JWT_SECRET` | Signing key for tokens, at least 32 random characters |
 | `UPLOADS_DIR` | Host folder for uploaded photos (default `/srv/portfolio/uploads`) |
 
-> The admin user is only seeded when the `admin_users` table is empty. Changing `ADMIN_PASSWORD` later does not update an existing account.
+> The admin user is only seeded when the `admin_users` table is empty. Changing `ADMIN_PASSWORD` later does not update an existing account. To change it, follow the steps below.
+
+### Changing the admin password
+
+Passwords are stored as BCrypt hashes, so you change one by writing a new hash into the database. The password is typed at a hidden prompt and never appears on screen, in shell history, or in a file.
+
+```bash
+# 1. Generate a BCrypt hash (prompts for the new password twice)
+docker run --rm -it httpd:alpine htpasswd -nBC 12 admin \
+  | cut -d: -f2 | sed 's/^\$2y\$/$2a$/' | tr -d '\r\n' > /tmp/admin.hash
+
+# 2. Store it (should print UPDATE 1), then delete the temporary file
+docker exec -i portfolio_db psql -U "${DB_USER:-postgres}" -d portfolio_db \
+  -v hash="$(cat /tmp/admin.hash)" \
+  -c "UPDATE admin_users SET password = :'hash' WHERE username = 'admin';"
+rm /tmp/admin.hash
+```
+
+- No restart is needed, because the next login uses the new password.
+- Also update `ADMIN_PASSWORD` in `.env`, so a rebuilt database is seeded with the same password.
+- Existing login tokens stay valid until they expire (24 h). To sign out every session immediately, change `JWT_SECRET` and run `docker compose up -d backend`.
+- Replace `admin` in both commands if your admin username is different.
 
 ## Running locally
 
