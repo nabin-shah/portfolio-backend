@@ -119,4 +119,29 @@ public class EmailService {
                     senderEmail, e.getMessage(), e);
         }
     }
+
+    /**
+     * Sends a direct reply from the admin dashboard to the visitor.
+     *
+     * @param toEmail     the visitor's email address
+     * @param subject     the subject of the email
+     * @param messageBody the body of the email
+     */
+    @Async
+    public void sendAdminReply(String toEmail, String subject, String messageBody) {
+        try {
+            SimpleMailMessage mail = new SimpleMailMessage();
+            mail.setFrom(fromEmail);
+            mail.setTo(toEmail);
+            mail.setSubject(subject);
+            mail.setText(messageBody + "\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nNabin Shah | Full-Stack Developer");
+
+            mailSender.send(mail);
+            log.info("Admin reply sent to {}", toEmail);
+        } catch (Exception e) {
+            log.error("Failed to send admin reply to {}: {}",
+                    toEmail, e.getMessage(), e);
+            throw new RuntimeException("Failed to send email: " + e.getMessage());
+        }
+    }
 }

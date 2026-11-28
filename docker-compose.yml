@@ -47,7 +47,9 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - ./uploads:/app/uploads
+      # Uploaded photos live OUTSIDE the project folder so replacing or re-copying
+      # the code never deletes them. Override with UPLOADS_DIR in .env if needed.
+      - ${UPLOADS_DIR:-/srv/portfolio/uploads}:/app/uploads
     networks:
       - portfolio-network
 
@@ -65,3 +67,7 @@ services:
 
 volumes:
   db-data:
+    # Fixed name so the database (photo titles, messages, admin user) is reused
+    # no matter what the project folder is called. This matches the name Docker
+    # gave the volume when the stack was first started from "portfolio-backend/".
+    name: portfolio-backend_db-data

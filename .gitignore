@@ -1,10 +1,7 @@
-HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
-PROJECT_SPEC.md
-IMPLEMENTATION_TRACKER.md
 
 ### STS ###
 .apt_generated
@@ -35,4 +32,11 @@ build/
 .vscode/
 ### Secrets ###
 .env
-deployment_guide.md
+
+# --- Project docs (local notes, specs, reports, guides) ---
+# Every Markdown file is kept out of git except README.md
+*.md
+!README.md
+
+# --- Uploaded photos (stored on the server, never in git) ---
+uploads/

@@ -1,0 +1,13 @@
+# Built fresh inside the container
+target
+
+# Uploaded photos are mounted at runtime (see docker-compose.yml), never baked into the image
+uploads
+
+# Secrets are passed as environment variables by docker-compose, never copied into the image
+.env
+.env.*
+
+.git
+*.md
+dummy.jpg

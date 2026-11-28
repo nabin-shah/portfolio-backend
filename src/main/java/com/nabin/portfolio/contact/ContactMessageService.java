@@ -55,4 +55,14 @@ public class ContactMessageService {
         }
         contactMessageRepository.deleteById(id);
     }
+    /**
+     * Retrieves a specific contact message by ID.
+     * 
+     * @param id the ID of the message
+     * @return the ContactMessage entity
+     */
+    public ContactMessage getMessageById(Long id) {
+        return contactMessageRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Message not found with id: " + id));
+    }
 }

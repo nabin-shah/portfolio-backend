@@ -90,4 +90,23 @@ public class ContactMessageController {
         contactMessageService.deleteMessage(id);
         return ResponseEntity.noContent().build();
     }
+    /**
+     * POST /api/admin/messages/{id}/reply
+     *
+     * Admin-only endpoint to send a direct reply to a contact message.
+     * Protected by Spring Security — requires a valid JWT with ROLE_ADMIN.
+     *
+     * @param id the ID of the message to reply to
+     * @param request the subject and body of the reply
+     * @return HTTP 200 OK on success
+     */
+    @PostMapping("/api/admin/messages/{id}/reply")
+    public ResponseEntity<Void> replyToMessage(
+            @PathVariable Long id,
+            @Valid @RequestBody ReplyRequest request) {
+        
+        ContactMessage msg = contactMessageService.getMessageById(id);
+        emailService.sendAdminReply(msg.getSenderEmail(), request.getSubject(), request.getMessage());
+        return ResponseEntity.ok().build();
+    }
 }
