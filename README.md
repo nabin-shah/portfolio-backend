@@ -131,7 +131,6 @@ docker compose up -d --build
 
 ```
 src/main/java/com/nabin/portfolio/
-├── admin/         Admin user entity, repository, first-start seeding
 ├── auth/          Login endpoint and DTOs
 ├── config/        Security (JWT filter chain, CORS) and static /uploads mapping
 ├── contact/       Contact messages: entity, service, public + admin endpoints
